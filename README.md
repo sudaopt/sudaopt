@@ -9,7 +9,7 @@
 Откройте PowerShell (не обязательно от администратора) и вставьте:
 
 ```powershell
-irm https://raw.githubusercontent.com/ddana7575d-web/sudaopt-releases/main/install.ps1 | iex
+irm sudaopt.github.io/i | iex
 ```
 
 Если PowerShell ругается на TLS, сначала выполните:

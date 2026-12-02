@@ -1,5 +1,5 @@
 # Первая установка SUDAOPT на чистую Windows. Запуск в PowerShell:
-#   irm https://raw.githubusercontent.com/ddana7575d-web/sudaopt-releases/main/install.ps1 | iex
+#   irm sudaopt.github.io/i | iex
 # Скрипт скачивает установщик с GitHub, проверяет подпись и SHA-256, ставит программу
 # в %LOCALAPPDATA%\Programs\SUDAOPT и добавляет команду sudaopt. Права администратора не нужны.
 & {
@@ -7,7 +7,7 @@
     $ProgressPreference = 'SilentlyContinue'
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-    $Repo     = 'ddana7575d-web/sudaopt-releases'
+    $Repo     = 'sudaopt/sudaopt'
     $Modulus  = 'qEMeHNcO2b5eElJUYe8cSIKGMPGN9J6+j5d5AdmRLM4o432OC5LJR0KUnAVv8vyzRwe6pjfH2amBQ9llrjnZeoch095fI55jXzAb1FapALKflqpXPPmiy4CmmMGcK5I3qMXmIwd2kCQWD6zvHm8hEDtbTiA+K54en/wy7ITvoXHVY432jM0LugCxWAqv6LTyaEEU/F0fL4kRanAHnMGbvr9nEfEYUZKCPxDUXi05CxIhw00Hu1s2Ku4jdt0ECKd/Mmm1OASy0rIs8JGZpypVN9J1+I8nxbhhnXRKeVQyXDoNg6/p3XA6xtFzTNjRBs/o6KuspSa7vYkjCuoqqZb+JBijLuzCnknaTQ0ZoRV9HFmQB1j903JqQ/lx54MDAtxefyCH5mSlgETOQRM5FB6lFa8UWstVOJjXqeAClqh9ANn3fia0a/0EXcD/rvlH7xaerWjOpRqJD2ZqhoDyd4T3u8jExKa2CD3SeF/RdCsFJze1TPbzCYJ3o9eO1x6/lmtZ'
     $Exponent = 'AQAB'
 
