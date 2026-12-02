@@ -18,7 +18,20 @@
     function Get-Bytes([string]$url) {
         $wc = New-Object Net.WebClient
         $wc.Headers.Add('User-Agent', 'SUDAOPT-install')
+        # Без кэша Windows (WinINet), иначе новая версия может долго не замечаться
+        $wc.CachePolicy = New-Object Net.Cache.RequestCachePolicy([Net.Cache.RequestCacheLevel]::NoCacheNoStore)
         try { return $wc.DownloadData($url) } finally { $wc.Dispose() }
+    }
+
+    function Get-ReleaseBase {
+        # Номер последней версии берём из GitHub API: ссылка releases/latest у GitHub
+        # кэшируется и какое-то время после выпуска может вести на прошлую версию.
+        try {
+            $api = [Text.Encoding]::UTF8.GetString((Get-Bytes "https://api.github.com/repos/$Repo/releases/latest"))
+            $tag = ($api | ConvertFrom-Json).tag_name
+            if ($tag) { return "https://github.com/$Repo/releases/download/$tag" }
+        } catch {}
+        return "https://github.com/$Repo/releases/latest/download"
     }
 
     Write-Host ''
@@ -28,7 +41,7 @@
 
     Step 'Подключаюсь к GitHub'
     try {
-        $base = "https://github.com/$Repo/releases/latest/download"
+        $base = Get-ReleaseBase
         $raw = Get-Bytes "$base/manifest.json"
         $sig = [Convert]::FromBase64String([Text.Encoding]::ASCII.GetString((Get-Bytes "$base/manifest.json.sig")).Trim())
     } catch { Stop-Install "GitHub недоступен: $($_.Exception.Message)" }
