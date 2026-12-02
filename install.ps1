@@ -1,4 +1,4 @@
-﻿# Первая установка SUDAOPT на чистую Windows. Запуск в PowerShell:
+# Первая установка SUDAOPT на чистую Windows. Запуск в PowerShell:
 #   irm https://raw.githubusercontent.com/ddana7575d-web/sudaopt-releases/main/install.ps1 | iex
 # Скрипт скачивает установщик с GitHub, проверяет подпись и SHA-256, ставит программу
 # в %LOCALAPPDATA%\Programs\SUDAOPT и добавляет команду sudaopt. Права администратора не нужны.
